@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Cake with Wishes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap');
+
+    :root {
+      --bg-color: #1e1b4b;
+      --plate-color: #e2e8f0;
+      --layer-bottom: #f43f5e;
+      --layer-middle: #fb7185;
+      --layer-top: #fda4af;
+      --cream-color: #ffffff;
+      --candle-color: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Kantumruy Pro', sans-serif;
+      overflow-x: hidden;
+      padding: 15px;
+    }
+
+    /* ប្រអប់ពាក្យជូនពរ (សម្រួលសម្រាប់អេក្រង់តូច) */
+    .wishes-container {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeInWishes 1s forwards ease-out 4.2s;
+    }
+
+    .wish-km {
+      color: #fef08a;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(254,240,138,0.4);
+    }
+
+    .wish-en {
+      color: #38bdf8;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeInWishes {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ប្រអប់គ្របនំ */
+    .cake-container {
+      position: relative;
+      width: 260px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* ជើងទម្រនំ (Plate) */
+    .plate {
+      width: 250px;
+      height: 15px;
+      background-color: var(--plate-color);
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: dropPlate 0.8s cubic-bezier(0.175,0.885,0.32,1.275) forwards 0.2s;
+    }
+
+    @keyframes dropPlate {
+      0% { opacity: 0; transform: translateY(-500px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ថ្នាក់នីមួយៗនៃនំ */
+    .layer {
+      position: absolute;
+      border-radius: 8px;
+      opacity: 0;
+      box-shadow: inset 0 -3px 6px rgba(0,0,0,0.15);
+    }
+
+    .layer-bottom {
+      width: 200px;
+      height: 50px;
+      background-color: var(--layer-bottom);
+      bottom: 15px;
+      animation: dropIn 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards 1s;
+    }
+
+    .layer-middle {
+      width: 150px;
+      height: 45px;
+      background-color: var(--layer-middle);
+      bottom: 65px;
+      animation: dropIn 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards 1.8s;
+    }
+
+    .layer-top {
+      width: 110px;
+      height: 40px;
+      background-color: var(--layer-top);
+      bottom: 110px;
+      animation: dropIn 0.7s cubic-bezier(0.175,0.885,0.32,1.275) forwards 2.6s;
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background-color: var(--cream-color);
+      border-radius: 8px 8px 0 0;
+    }
+
+    @keyframes dropIn {
+      0% { opacity: 0; transform: translateY(-600px) scaleY(1.2); }
+      70% { opacity: 1; transform: translateY(5px) scaleY(0.95); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    /* ទៀន */
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 30px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, var(--candle-color) 4px, var(--candle-color) 8px);
+      bottom: 150px;
+      border-radius: 3px 3px 0 0;
+      opacity: 0;
+      animation: dropIn 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards 3.4s;
+    }
+
+    .candle::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 5px;
+      background: #333;
+    }
+
+    /* អណ្តាតភ្លើង */
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 10px;
+      height: 16px;
+      background: radial-gradient(ellipse at bottom, #fde047 0%, #ea580c 90%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 8px #f97316, 0 0 16px #fde047;
+      animation: ignite 0.4s forwards ease-out 4s, flicker 0.6s infinite alternate ease-in-out 4.4s;
+    }
+
+    @keyframes ignite {
+      to { transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.15) rotate(2deg); }
+    }
+
+    .replay-btn {
+      margin-top: 25px;
+      padding: 9px 20px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(56,189,248,0.3);
+    }
+
+    .replay-btn:hover {
+      background-color: #0284c7;
+      color: white;
+    }
+
+    /* Adjust បន្ថែមសម្រាប់ទូរស័ព្ទតូចខ្លាំង (Screen < 360px) */
+    @media (max-width: 360px) {
+      .wish-km { font-size: 0.9rem; }
+      .wish-en { font-size: 0.8rem; }
+      .cake-container { scale: 0.9; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ផ្នែកបង្ហាញពាក្យជូនពរ -->
+  <div class="wishes-container" id="wishes">
+    <p class="wish-km">«រីករាយថ្ងៃខួបកំណើត! សូមជូនពរឱ្យឆ្នាំថ្មីនៃជីវិតរបស់អ្នកពេញដោយសេចក្តីសុខ សុខភាពល្អបរិបូរណ៍ រកស៊ីទទួលទានមានបាន និងសម្រេចបាននូវគ្រប់ក្តីស្រមៃ!»</p>
+    <p class="wish-en">«Happy Birthday! ជូនពរឱ្យមានអាយុយឺនយូរ មានស្នាមញញឹមស្រស់ស្រាយជានិច្ច និងមានមនុស្សល្អៗនៅជុំវិញខ្លួនរហូតទៅ!»</p>
+  </div>
+
+  <!-- ផ្នែកនំខេក -->
+  <div class="cake-container" id="cakeContainer">
+    <div class="layer layer-bottom"><div class="icing"></div></div>
+    <div class="layer layer-middle"><div class="icing"></div></div>
+    <div class="layer layer-top"><div class="icing"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="plate"></div>
+  </div>
+
+  <button class="replay-btn" onclick="replayAnimation()">🔄មើលសារឡើងវិញ</button>
+
+  <script>
+    function replayAnimation() {
+      const container = document.getElementById('cakeContainer');
+      const wishes = document.getElementById('wishes');
+      
+      const newContainer = container.cloneNode(true);
+      const newWishes = wishes.cloneNode(true);
+      
+      container.parentNode.replaceChild(newContainer, container);
+      wishes.parentNode.replaceChild(newWishes, wishes);
+    }
+  </script>
+
+</body>
+</html>
